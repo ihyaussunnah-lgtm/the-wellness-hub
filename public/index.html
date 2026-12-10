@@ -50,23 +50,18 @@ button{font:inherit;color:inherit}
 .hide{display:none!important}
 
 /* logo */
-.logo{display:inline-flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1}
-.lg{display:flex;align-items:center;font-family:Outfit,sans-serif;color:var(--ind)}
-.lg .the{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.36em;font-weight:800;letter-spacing:.04em;margin-right:.08em;line-height:1}
-.lg b{font-weight:800;font-size:1em;letter-spacing:-.02em}
-.lg .room{font-weight:600;font-size:.62em;letter-spacing:-.01em;margin-left:.04em;align-self:flex-end;margin-bottom:.06em}
-.lg svg{width:1.05em;height:1.2em;margin-left:-.12em;align-self:flex-end;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round}
-.by{font-family:"Great Vibes",cursive;color:var(--grey);font-size:.62em;margin:.02em 0 0 1.2em}
-.wb{font-family:Outfit,sans-serif;font-weight:600;font-size:.34em;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin:.25em 0 0 .95em;white-space:nowrap;line-height:1}
-.by.sig{display:block;align-self:flex-end;width:3.4em;height:1.05em;margin:.1em .2em 0 0;font-size:1em;background:var(--ind);-webkit-mask:url(images/signature.png) center/contain no-repeat;mask:url(images/signature.png) center/contain no-repeat}
-.logo.w .wb{color:#c9c8e6}.logo.w .by.sig{background:#fff}
-.lg .lgi path{opacity:0;transform-origin:50% 60%;transform-box:fill-box;animation:lgsw 15s infinite}.lg .lgi path.i0{opacity:1}
-.lg .lgi .i0{animation-delay:0s}.lg .lgi .i1{animation-delay:3s}.lg .lgi .i2{animation-delay:6s}.lg .lgi .i3{animation-delay:9s}.lg .lgi .i4{animation-delay:12s}
-.lg .lgi .i0{animation-name:lgsw0}
-@keyframes lgsw{0%{opacity:0;transform:scale(.7)}3%{opacity:1;transform:none}18%{opacity:1;transform:none}21%{opacity:0;transform:scale(.7)}100%{opacity:0}}
-@keyframes lgsw0{0%{opacity:1;transform:none}18%{opacity:1;transform:none}21%{opacity:0;transform:scale(.7)}97%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.lg .lgi path{animation:none;opacity:0}.lg .lgi path.i0{opacity:1}}
-.logo.w .lg{color:#fff}.logo.w .by{color:#c9c8e6}
+.logo{display:inline-flex;flex-direction:row;align-items:center;gap:.32em;text-decoration:none;line-height:1}
+.lgm{flex:none;width:1.42em;height:1.42em;border-radius:.34em;background:var(--ind);color:#fff;display:grid;place-items:center}
+.lgm svg{width:.78em;height:.9em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.lgt{display:flex;flex-direction:column;align-items:flex-start}
+.lg{display:flex;align-items:baseline;gap:.2em;font-family:Outfit,sans-serif;color:var(--ind);font-size:.92em;white-space:nowrap}
+.lg .the{font-weight:400;font-size:.62em;letter-spacing:.01em;color:var(--soft)}
+.lg b{font-weight:700;letter-spacing:-.025em}
+.lg .room{font-weight:300;letter-spacing:-.02em}
+.wb{font-family:Outfit,sans-serif;font-weight:500;font-size:.36em;letter-spacing:.06em;color:var(--grey);margin:.38em 0 0 .08em;white-space:nowrap;line-height:1}
+.by.sig{display:block;align-self:flex-end;width:3em;height:.92em;margin:.04em 0 0 0;background:var(--ind);-webkit-mask:url(images/signature.png) center/contain no-repeat;mask:url(images/signature.png) center/contain no-repeat}
+.logo.w .lgm{background:var(--lime);color:var(--night)}
+.logo.w .lg{color:#fff}.logo.w .lg .the{color:#c9c8e6}.logo.w .wb{color:#c9c8e6}.logo.w .by.sig{background:#fff}
 
 /* offer ribbon and bar */
 .ribbon{background:var(--lime);color:var(--night);font-size:14.5px;text-align:center;padding:8px 16px;font-weight:500}
@@ -587,7 +582,7 @@ const IC={
 const ic=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]||IC.wet}"/></svg>`;
 const SVC_ICONS=['wet','dry','fire','graston','massage','aroma','reflex','holistic','candle','infrared','consult','homeo','vit','ear','drop','iv','gift','star'];
 const PROD_ICONS=['jar','bottle','honey','balm','vit','homeo','holistic','gift','box','star'];
-const logoHTML=`<span class="lg"><span class="the">THE</span><b>WELLNESS</b><span class="room">HUB</span><svg viewBox="0 0 26 30" aria-hidden="true" class="lgi"><path class="i0" d="M10 3.5h6M13 3.5v3M4 27.5V16a9 9 0 0 1 18 0v11.5H7.5M7.5 27.5v-5"/><path class="i1" d="M5.5 13a7.5 7.5 0 0 1 15 0c0 4.4-2.5 5.9-4.2 8-1.5 1.9-1.4 4.2-3 5.8a4 4 0 0 1-6.6-2.3M9.8 13a3.2 3.2 0 0 1 6.4 0c0 2-1.8 2.6-2.4 4.3"/><path class="i2" d="M13 3.5s7.8 8.4 7.8 14.3a7.8 7.8 0 0 1-15.6 0c0-5.9 7.8-14.3 7.8-14.3zM9.6 18.6a3.4 3.4 0 0 0 3.4 3.4"/><path class="i3" d="M8.5 27.5v-5L4.6 16a1.9 1.9 0 0 1 3.2-2.1L10 17V6.6a1.7 1.7 0 0 1 3.4 0V14M13.4 14V4.8a1.7 1.7 0 0 1 3.4 0V14M16.8 14V7a1.7 1.7 0 0 1 3.4 0v8M20.2 15v-3a1.7 1.7 0 0 1 3.4 0v7c0 4-2.4 6.3-5.1 7v1.5"/><path class="i4" d="M4.5 27C4.5 14.5 11.5 5 22.5 3.5c1 12.5-6.5 21.5-18 23.5zM4.5 27l12-14.5"/></svg></span><span class="wb">Home of The Hijamah Room</span><span class="by sig" role="img" aria-label="By H.M Bashir"></span>`;
+const logoHTML=`<span class="lgm" aria-hidden="true"><svg viewBox="0 0 26 30"><path d="M10 3.5h6M13 3.5v3M4 27.5V16a9 9 0 0 1 18 0v11.5H7.5M7.5 27.5v-5"/></svg></span><span class="lgt"><span class="lg"><span class="the">The</span><b>Wellness</b><span class="room">Hub</span></span><span class="wb">Home of The Hijamah Room</span><span class="by sig" role="img" aria-label="By H.M Bashir"></span></span>`;
 
 /* default content, used until the business saves its own */
 const wk=(o,f,t)=>Object.fromEntries(['mon','tue','wed','thu','fri','sat','sun'].map(d=>[d,{on:o.includes(d),from:f,to:t}]));
