@@ -33,7 +33,9 @@ export default {
     if (req.method !== 'POST') return out({ error: 'method' }, 405);
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim());
     if (!allowed.includes(origin)) return out({ error: 'origin' }, 403);
-    if (!env.ANTHROPIC_API_KEY) return out({ error: 'not_configured' }, 503);
+    const KEY = String(env.ANTHROPIC_API_KEY || '').replace(/[\s\u200b\u00a0]+/g, '');
+    if (!KEY) return out({ error: 'not_configured' }, 503);
+    if (!/^sk-ant-/.test(KEY)) return out({ error: 'key_not_a_claude_key' }, 503);
     const ip = req.headers.get('CF-Connecting-IP') || 'x';
     if (tooMany(ip)) return out({ error: 'rate_limited' }, 429);
 
@@ -42,26 +44,29 @@ export default {
     const conv = String(b.conv || '').slice(-6000);
     if (!conv.trim()) return out({ error: 'bad_request' }, 400);
 
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
+    let r;
+    try { r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      headers: { 'x-api-key': KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
       body: JSON.stringify({
         model: env.MODEL || MODEL,
-        max_tokens: 400,
+        max_tokens: 1000,
+        thinking: { type: 'disabled' },
         system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
         messages: [{ role: 'user', content: [
           { type: 'text', text: '<clinic_sheet>\n' + sheet + '\n</clinic_sheet>', cache_control: { type: 'ephemeral' } },
           { type: 'text', text: 'Conversation so far:\n' + conv + "\n\nWrite the assistant's reply to the visitor's last message." }
         ] }]
       })
-    });
+    }); } catch (e) { console.log('fetch failed', String(e)); return out({ error: 'upstream', detail: String(e).slice(0, 120) }, 502); }
     if (!r.ok) {
       const t = await r.text();
       console.log('Claude error', r.status, t.slice(0, 300));
-      return out({ error: r.status === 429 ? 'rate_limited' : 'upstream' }, 502);
+      return out({ error: r.status === 429 ? 'rate_limited' : 'upstream', status: r.status, detail: (t.match(/"message":"([^"]{0,160})/) || [])[1] || '' }, 502);
     }
     const j = await r.json();
     const text = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('').trim();
-    return out({ text });
+    if (!text) console.log('empty reply', j.stop_reason, JSON.stringify(j.content || []).slice(0, 300));
+    return out(text ? { text } : { error: 'empty', stop_reason: j.stop_reason || '' }, text ? 200 : 502);
   }
 };
