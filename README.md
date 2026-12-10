@@ -23,3 +23,14 @@ Until step 1 is done the site runs in demo mode: bookings, orders and admin edit
 
 - Payments (shop checkout and booking deposits).
 - Optional: AI chat replies through a Cloud Function (needs the paid Blaze plan and an API key). The free question bank answers work now.
+
+## Chat assistant (Claude)
+
+`chat-worker/` is a free Cloudflare Worker that calls Claude Haiku 5.5 with the clinic's details, the question bank, the shop and the public facts from the client PDFs. The API key is a Worker secret, never in the website.
+
+1. `cd chat-worker && npx wrangler login`
+2. `npx wrangler deploy`
+3. `npx wrangler secret put ANTHROPIC_API_KEY` and paste the key.
+4. Put the Worker address in `public/fb-config.js` as `WH_CHAT_URL`.
+
+If the Worker is down or out of credit, the chat answers from the question bank instead. Set a monthly spend limit in the Claude Console.

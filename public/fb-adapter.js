@@ -106,14 +106,38 @@
     return a + tags;
   }
 
+  /* Claude replies through the chat Worker (chat-worker folder). Empty means question bank only. */
+  var CHAT_URL = window.WH_CHAT_URL || '';
+  function parts(input) {
+    input = String(input);
+    var a = input.indexOf('<clinic_sheet>'), b = input.indexOf('</clinic_sheet>');
+    var sheet = a >= 0 && b > a ? input.slice(a + 14, b).trim() : '';
+    var c = input.indexOf('Conversation so far:\n'), d = input.lastIndexOf("\n\nWrite the assistant's reply");
+    var conv = c >= 0 ? input.slice(c + 21, d > c ? d : undefined) : '';
+    var S = (window.THR && window.THR.S) || {};
+    var stock = { in: 'in stock', low: 'low stock', out: 'out of stock' };
+    var prods = (S.products || []).filter(function (p) { return p && p.active !== false && p.name; }).map(function (p) {
+      return p.name + (p.brand ? ' (' + p.brand + ')' : '') + ': £' + (+p.price).toFixed(2) + ', ' + (stock[p.stock] || 'in stock') + '. ' + (p.desc || '');
+    });
+    if (prods.length) sheet += '\nSHOP PRODUCTS (name, price, stock, what it is):\n' + prods.join('\n');
+    return { sheet: sheet, conv: conv };
+  }
+
   window.claude = {
     use: function (name) {
       if (name === 'sample') {
         return Promise.resolve(function (input, opt) {
-          return new Promise(function (ok) {
+          var local = function () {
             var t = answer(input);
-            ok({ text: t || 'I do not have an answer for that one here. Message us on WhatsApp on 07857 051 222 and the team will help. [WHATSAPP]' });
-          });
+            return { text: t || 'I do not have an answer for that one here. Message us on WhatsApp on 07857 051 222 and the team will help. [WHATSAPP]' };
+          };
+          if (!CHAT_URL) return Promise.resolve(local());
+          return fetch(CHAT_URL, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(parts(input)), signal: opt && opt.signal
+          }).then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) { return j && j.text ? { text: j.text } : local(); })
+            .catch(function (e) { if (e && e.name === 'AbortError') throw e; return local(); });
         });
       }
       return boot().then(function (fb) {

@@ -1,0 +1,7 @@
+name = "wellness-hub-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://ihyaussunnah-lgtm.github.io,http://localhost:8765"
