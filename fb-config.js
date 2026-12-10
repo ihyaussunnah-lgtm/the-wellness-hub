@@ -13,3 +13,6 @@ window.WH_FIREBASE = {
 
 /* Google accounts allowed to use the admin dashboard (#admin). Must match firestore.rules. */
 window.WH_ADMINS = ["your.admin@gmail.com"];
+
+/* Chat assistant: the address of the Cloudflare Worker in chat-worker/. Leave empty to use the free question bank only. */
+window.WH_CHAT_URL = "";
