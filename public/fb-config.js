@@ -15,4 +15,4 @@ window.WH_FIREBASE = {
 window.WH_ADMINS = ["your.admin@gmail.com"];
 
 /* Chat assistant: the address of the Cloudflare Worker in chat-worker/. Leave empty to use the free question bank only. */
-window.WH_CHAT_URL = "";
+window.WH_CHAT_URL = "https://wellness-hub-chat.mustafarazapl.workers.dev";

@@ -5,3 +5,4 @@ workers_dev = true
 
 [vars]
 ALLOWED_ORIGINS = "https://ihyaussunnah-lgtm.github.io,http://localhost:8765"
+preview_urls = false
